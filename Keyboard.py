@@ -1,50 +1,59 @@
+from telegram import ReplyKeyboardMarkup, KeyboardButton
 
-from telegram import ReplyKeyboardMarkup
 
-
-def buat_keyboard(pilihan):
+def _buat_keyboard(pilihan, kolom=2):
+    """Membuat keyboard pilihan Telegram dari daftar teks."""
+    baris = [
+        [KeyboardButton(teks) for teks in pilihan[i:i + kolom]]
+        for i in range(0, len(pilihan), kolom)
+    ]
     return ReplyKeyboardMarkup(
-        [[item] for item in pilihan],
+        baris,
         resize_keyboard=True,
-        one_time_keyboard=True
+        one_time_keyboard=True,
+        input_field_placeholder="Pilih salah satu opsi..."
     )
 
 
-# Pilihan jenis hama
 def keyboard_hama():
-    return buat_keyboard([
+    """Keyboard untuk memilih jenis hama."""
+    pilihan = [
         "Rayap",
         "Nyamuk",
         "Tikus",
         "Kecoa",
         "Ular",
-        "Lainnya"
-    ])
+        "Lainnya",
+    ]
+    return _buat_keyboard(pilihan, kolom=2)
 
 
-# Pilihan kondisi rayap
 def keyboard_rayap():
-    return buat_keyboard([
+    """Keyboard untuk memilih kondisi penanganan rayap."""
+    pilihan = [
         "Pra-konstruksi",
-        "Pasca-konstruksi"
-    ])
+        "Pasca-konstruksi",
+    ]
+    return _buat_keyboard(pilihan, kolom=1)
 
 
-# Pilihan segmentasi lokasi
 def keyboard_segmentasi():
-    return buat_keyboard([
+    """Keyboard untuk memilih jenis lokasi/bangunan."""
+    pilihan = [
         "Rumah",
         "Restoran",
         "Rumah Sakit",
         "Hotel",
         "Pabrik",
-        "Lainnya"
-    ])
+        "Lainnya",
+    ]
+    return _buat_keyboard(pilihan, kolom=2)
 
 
-# Pilihan jadwal survei
 def keyboard_jadwal():
-    return buat_keyboard([
+    """Keyboard untuk memilih apakah ingin mengajukan jadwal survei."""
+    pilihan = [
         "YA",
-        "TIDAK"
-    ])
+        "TIDAK",
+    ]
+    return _buat_keyboard(pilihan, kolom=2)
